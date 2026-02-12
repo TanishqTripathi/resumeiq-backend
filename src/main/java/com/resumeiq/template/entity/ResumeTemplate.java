@@ -1,7 +1,10 @@
 package com.resumeiq.template.entity;
 
+import com.resumeiq.common.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.util.UUID;
 
@@ -12,19 +15,17 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class ResumeTemplate {
-
-  @Id
-  @GeneratedValue
-  private UUID id;
+public class ResumeTemplate extends BaseEntity {
 
   @Column(nullable = false)
   private String name;
 
   private String category;
 
-  private String version;
+  @Column(name = "file_name", nullable = false)
+  private String fileName;
 
+  @JdbcTypeCode(SqlTypes.JSON)
   @Column(columnDefinition = "jsonb", nullable = false)
   private String config;
 

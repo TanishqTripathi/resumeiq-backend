@@ -1,5 +1,6 @@
 package com.resumeiq.auth.entity;
 
+import com.resumeiq.common.entity.BaseEntity;
 import com.resumeiq.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
@@ -13,11 +14,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class UserAuthProvider {
-
-  @Id
-  @GeneratedValue
-  private UUID id;
+public class UserAuthProvider extends BaseEntity {
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "user_id", nullable = false)

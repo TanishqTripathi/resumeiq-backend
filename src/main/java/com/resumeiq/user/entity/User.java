@@ -1,5 +1,6 @@
 package com.resumeiq.user.entity;
 
+import com.resumeiq.common.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -12,7 +13,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class User {
+public class User extends BaseEntity {
 
   @Id
   @GeneratedValue

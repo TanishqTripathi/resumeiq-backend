@@ -1,5 +1,6 @@
 package com.resumeiq.resume.entity;
 
+import com.resumeiq.common.entity.BaseEntity;
 import com.resumeiq.template.entity.ResumeTemplate;
 import com.resumeiq.user.entity.User;
 import jakarta.persistence.*;
@@ -15,11 +16,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Resume {
-
-  @Id
-  @GeneratedValue
-  private UUID id;
+public class Resume extends BaseEntity {
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "user_id", nullable = false)
@@ -32,8 +29,4 @@ public class Resume {
   @Column(nullable = false)
   private String title;
 
-  private int version;
-
-  private LocalDateTime createdAt;
-  private LocalDateTime updatedAt;
 }

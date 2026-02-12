@@ -1,8 +1,11 @@
 package com.resumeiq.section.entity;
 
+import com.resumeiq.common.entity.BaseEntity;
 import com.resumeiq.resume.entity.Resume;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.util.UUID;
 
@@ -13,11 +16,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class ResumeSection {
-
-  @Id
-  @GeneratedValue
-  private UUID id;
+public class ResumeSection extends BaseEntity {
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "resume_id", nullable = false)
@@ -29,6 +28,7 @@ public class ResumeSection {
   @Column(nullable = false)
   private String title;
 
+  @JdbcTypeCode(SqlTypes.JSON)
   @Column(columnDefinition = "jsonb", nullable = false)
   private String content;
 

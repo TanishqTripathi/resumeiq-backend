@@ -1,10 +1,13 @@
 package com.resumeiq.auth.jwt;
 
+import com.resumeiq.auth.security.UserPrincipal;
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
@@ -12,7 +15,10 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.util.Collections;
+import java.util.UUID;
+import java.util.logging.Logger;
 
+@Slf4j
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
@@ -36,19 +42,24 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
       try {
         Claims claims = jwtUtil.validateToken(token);
-        String userId = claims.getSubject();
+
+        UUID userId = UUID.fromString(claims.getSubject());
+        String email = claims.get("email", String.class); // or claims.getSubject() if email is subject
+
+        UserPrincipal principal = new UserPrincipal(userId, email);
 
         UsernamePasswordAuthenticationToken authentication =
             new UsernamePasswordAuthenticationToken(
-                userId,
+                principal,
                 null,
-                Collections.emptyList()
+                principal.getAuthorities()
             );
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
-      } catch (Exception ignored) {
+      } catch (Exception e) {
         // Invalid token → request remains unauthenticated
+        log.debug("Invalid JWT token: {}", e.getMessage());
       }
     }
 

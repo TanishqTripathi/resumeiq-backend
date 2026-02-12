@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8"/>
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #000;
+            margin: 30px;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 2px;
+        }
+
+        .contact {
+            font-size: 11px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+            border-bottom: 1px solid #000;
+            margin-top: 15px;
+            margin-bottom: 6px;
+        }
+
+        .entry {
+            margin-bottom: 8px;
+        }
+
+        .role-line {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        ul {
+            margin: 3px 0 6px 15px;
+        }
+
+        li {
+            margin-bottom: 3px;
+        }
+
+        .skill-category {
+            margin-bottom: 4px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<h1 th:text="${resume.user?.fullName}">
+    Full Name
+</h1>
+
+<div class="contact">
+    <span th:text="${resume.user?.email}">
+        email@email.com
+    </span>
+</div>
+
+
+<!-- ================= SECTIONS LOOP ================= -->
+
+<div th:each="section : ${sections}">
+
+    <!-- ================= SUMMARY ================= -->
+    <div th:if="${section.type == 'SUMMARY'
+                 and section.content != null}">
+
+        <div class="section-title">Summary</div>
+
+        <p th:text="${section.content.text}">
+            Summary text
+        </p>
+
+    </div>
+
+
+    <!-- ================= EXPERIENCE ================= -->
+    <div th:if="${section.type == 'EXPERIENCE'
+                 and section.content != null
+                 and section.content.items != null}">
+
+        <div class="section-title">Experience</div>
+
+        <div th:each="exp : ${section.content.items}"
+             class="entry">
+
+            <div class="role-line">
+
+                <strong th:text="${exp.role + ' — ' + exp.company}">
+                    Role — Company
+                </strong>
+
+                <span th:text="${exp.startDate + ' - ' + exp.endDate}">
+                    Dates
+                </span>
+
+            </div>
+
+            <!-- DESCRIPTION -->
+            <p th:if="${exp.description != null}"
+               th:text="${exp.description}">
+            </p>
+
+            <!-- BULLETS -->
+            <ul th:if="${exp.bullets != null}">
+                <li th:each="b : ${exp.bullets}"
+                    th:text="${b}">
+                </li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= PROJECTS ================= -->
+    <div th:if="${section.type == 'PROJECTS'
+                 and section.content != null
+                 and section.content.items != null}">
+
+        <div class="section-title">Projects</div>
+
+        <div th:each="proj : ${section.content.items}"
+             class="entry">
+
+            <strong th:text="${proj.name}">
+                Project Name
+            </strong>
+
+            <div th:if="${proj.techStack != null}"
+                 th:text="${proj.techStack}">
+            </div>
+
+            <ul th:if="${proj.bullets != null}">
+                <li th:each="b : ${proj.bullets}"
+                    th:text="${b}">
+                </li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= SKILLS ================= -->
+    <div th:if="${section.type == 'SKILLS'
+                 and section.content != null}">
+
+        <div class="section-title">Skills</div>
+
+        <!-- PRIMARY -->
+        <div class="skill-category"
+             th:if="${section.content.primary != null}">
+
+            <strong>Primary: </strong>
+
+            <span th:text="${#strings.listJoin(
+                    section.content.primary, ', ')}">
+            </span>
+
+        </div>
+
+        <!-- SECONDARY -->
+        <div class="skill-category"
+             th:if="${section.content.secondary != null}">
+
+            <strong>Secondary: </strong>
+
+            <span th:text="${#strings.listJoin(
+                    section.content.secondary, ', ')}">
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= EDUCATION ================= -->
+    <div th:if="${section.type == 'EDUCATION'
+                 and section.content != null
+                 and section.content.items != null}">
+
+        <div class="section-title">Education</div>
+
+        <div th:each="edu : ${section.content.items}"
+             class="entry">
+
+            <strong th:text="${edu.degree}">
+                Degree
+            </strong>
+
+            <div th:if="${edu.institution != null}"
+                 th:text="${edu.institution}">
+            </div>
+
+            <div th:if="${edu.startYear != null}"
+                 th:text="${edu.startYear + ' - ' + edu.endYear}">
+            </div>
+
+            <div th:if="${edu.score != null}"
+                 th:text="${edu.score}">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= AWARDS ================= -->
+    <div th:if="${section.type == 'AWARDS'
+                 and section.content != null
+                 and section.content.items != null}">
+
+        <div class="section-title">
+            Awards & Achievements
+        </div>
+
+        <ul>
+            <li th:each="a : ${section.content.items}"
+                th:text="${a}">
+            </li>
+        </ul>
+
+    </div>
+
+</div>
+
+</body>
+</html>

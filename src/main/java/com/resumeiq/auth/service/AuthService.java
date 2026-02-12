@@ -4,10 +4,12 @@ import com.resumeiq.auth.dto.response.AuthResponse;
 import com.resumeiq.auth.dto.request.LoginRequest;
 import com.resumeiq.auth.dto.request.RegisterRequest;
 import com.resumeiq.auth.jwt.JwtUtil;
+import com.resumeiq.common.exception.UnauthorizedException;
 import com.resumeiq.user.entity.User;
 import com.resumeiq.user.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class AuthService {
@@ -26,11 +28,12 @@ public class AuthService {
     this.jwtUtil = jwtUtil;
   }
 
+  @Transactional
   public AuthResponse register(RegisterRequest request) {
 
     userRepository.findByEmail(request.email())
         .ifPresent(user -> {
-          throw new RuntimeException("Email already registered");
+          throw new UnauthorizedException();
         });
 
     User user = User.builder()
@@ -49,10 +52,10 @@ public class AuthService {
   public AuthResponse login(LoginRequest request) {
 
     User user = userRepository.findByEmail(request.email())
-        .orElseThrow(() -> new RuntimeException("Invalid credentials"));
+        .orElseThrow(UnauthorizedException::new);
 
     if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
-      throw new RuntimeException("Invalid credentials");
+      throw new UnauthorizedException();
     }
 
     String token = jwtUtil.generateToken(user.getId(), user.getEmail());

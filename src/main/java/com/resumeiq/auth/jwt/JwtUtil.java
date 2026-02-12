@@ -34,10 +34,17 @@ public class JwtUtil {
   }
 
   public Claims validateToken(String token) {
-    return Jwts.parserBuilder()
-        .setSigningKey(key)
-        .build()
-        .parseClaimsJws(token)
-        .getBody();
+    try {
+      return Jwts.parserBuilder()
+          .setSigningKey(key)
+          .setAllowedClockSkewSeconds(30)
+          .build()
+          .parseClaimsJws(token)
+          .getBody();
+    } catch (ExpiredJwtException e) {
+      throw new JwtException("JWT token expired", e);
+    } catch (JwtException e) {
+      throw new JwtException("Invalid JWT token", e);
+    }
   }
 }

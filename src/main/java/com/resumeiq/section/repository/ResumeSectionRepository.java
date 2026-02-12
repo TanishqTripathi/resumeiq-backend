@@ -13,4 +13,6 @@ public interface ResumeSectionRepository extends JpaRepository<ResumeSection, UU
   long countByResumeId(UUID resumeId);
 
   void deleteByResumeId(UUID resumeId);
+
+  List<ResumeSection> findByResumeIdOrderByOrderIndexAsc(UUID resumeId);
 }

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #1f2937;
+            font-size: 14px;
+        }
+
+        h1 {
+            margin-bottom: 4px;
+        }
+
+        h2 {
+            margin-top: 20px;
+            margin-bottom: 6px;
+            font-size: 16px;
+        }
+
+        p {
+            margin: 4px 0;
+        }
+
+        ul {
+            padding-left: 18px;
+            margin: 6px 0;
+        }
+
+        .experience-item {
+            margin-bottom: 12px;
+        }
+
+        .experience-dates {
+            font-size: 12px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1 th:text="${resume.user.fullName}">Full Name</h1>
+<p th:text="${resume.user.email}">email@example.com</p>
+
+<div th:each="section : ${sections}">
+
+    <h2 th:text="${section.title}">Section Title</h2>
+
+    <!-- SUMMARY -->
+    <p th:if="${'SUMMARY'.equals(section.type)}"
+       th:text="${section.content.text}">
+    </p>
+
+    <!-- SKILLS -->
+    <!-- SKILLS -->
+    <div th:if="${'SKILLS'.equals(section.type)}">
+
+        <!-- Primary -->
+        <div th:if="${section.content.primary != null}">
+            <strong>Primary Skills</strong>
+            <ul>
+                <li th:each="skill : ${section.content.primary}">
+                    <span th:text="${skill}"></span>
+
+                    <!-- show level if exists -->
+                    <span th:if="${section.content.level != null
+                             and section.content.level[skill] != null}"
+                          th:text="' (' + ${section.content.level[skill]} + ')'">
+                </span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Secondary -->
+        <div th:if="${section.content.secondary != null}">
+            <strong>Secondary Skills</strong>
+            <ul>
+                <li th:each="skill : ${section.content.secondary}"
+                    th:text="${skill}">
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+
+    <!-- EXPERIENCE -->
+    <div th:if="${'EXPERIENCE'.equals(section.type)}">
+        <div th:each="exp : ${section.content.items}"
+             class="experience-item">
+
+            <strong th:text="${exp.role}">Role</strong>
+            <span> @ </span>
+            <span th:text="${exp.company}">Company</span>
+
+            <div class="experience-dates">
+                <span th:text="${exp.startDate}">Start</span>
+                -
+                <span th:text="${exp.endDate != null ? exp.endDate : 'Present'}">
+                    End
+                </span>
+            </div>
+
+            <p th:text="${exp.description}">Description</p>
+        </div>
+    </div>
+
+    <!-- CUSTOM -->
+    <!-- CUSTOM -->
+    <div th:if="${section.raw != null}">
+
+        <div th:each="item : ${section.raw.items}">
+
+            <div th:each="entry : ${item.entrySet()}">
+                <strong th:text="${entry.key}"></strong>:
+                <span th:text="${entry.value}"></span>
+            </div>
+
+            <br/>
+        </div>
+
+    </div>
+
+
+</div>
+
+</body>
+</html>
